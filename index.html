@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Для Алины 🤍</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(180deg, #f5f3ff, #fff1f2);
+            color: #2d2a32;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #4a4458;
+        }
+
+        .timer {
+            font-size: 26px;
+            font-weight: 600;
+            margin: 25px 0;
+        }
+
+        input {
+            margin-top: 20px;
+            padding: 12px;
+            width: 80%;
+            font-size: 18px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 20px;
+            border: none;
+            background: #8b5cf6;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #7c3aed;
+        }
+
+        .heart {
+            font-size: 28px;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="content"></div>
+
+<script>
+    const birthday = new Date("2026-02-20T00:00:00").getTime();
+    const correctCode = "4253";
+    const content = document.getElementById("content");
+
+    function updatePage() {
+        const now = new Date().getTime();
+
+        if (now >= birthday) {
+            showCodePage();
+        } else {
+            showTimer(now);
+        }
+    }
+
+    function showTimer(now) {
+        const diff = birthday - now;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        content.innerHTML = `
+            <h1>Алина 🤍</h1>
+            <p>
+                Совсем скоро будет твой день.<br>
+                Я готовлю для тебя кое-что особенное.
+            </p>
+            <div class="timer">
+                ${days} дней ${hours} часов<br>
+                ${minutes} минут ${seconds} секунд
+            </div>
+            <div class="heart">🤍</div>
+        `;
+    }
+
+    function showCodePage() {
+        content.innerHTML = `
+            <h1>Алина 🤍</h1>
+            <p>
+                С днём рождения 🤍<br><br>
+                Первая подсказка к твоему подарку<br>
+                <strong>лежит в шкафу</strong>
+            </p>
+
+            <p style="margin-top:20px;">
+                Когда найдёшь код — введи его сюда
+            </p>
+
+            <input type="text" id="codeInput" placeholder="Введи код">
+            <br>
+            <button onclick="checkCode()">Проверить</button>
+
+            <div class="heart">🤍</div>
+        `;
+    }
+
+    function checkCode() {
+        const input = document.getElementById("codeInput").value.trim();
+
+        if (input === correctCode) {
+            content.innerHTML = `
+                <h1>🤍</h1>
+                <p style="font-size:22px;">
+                    Всё верно ✨<br><br>
+                    <strong>Открывай компьютер</strong>
+                </p>
+                <div class="heart">🤍</div>
+            `;
+        } else {
+            alert("Кажется, код неверный 🤍");
+        }
+    }
+
+    updatePage();
+    setInterval(updatePage, 1000);
+</script>
+
+</body>
+</html>
